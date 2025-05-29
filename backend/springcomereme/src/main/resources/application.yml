@@ -1,0 +1,59 @@
+aws:
+  s3:
+    accessKey: somekey
+    bucket:
+      region: ap-southeast-2
+    bucketName: springcomecre
+    secretKey: somekey
+
+#    JWT
+jwt:
+  expiration:
+    access: 15
+    refresh: 1400
+  secret: 3f39782a595b3f353863562f524e514c567e3c2a614427636a5d2a703a
+
+#  Logging
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: trace
+        orm:
+          jdbc:
+            bind: trace
+    root: warn
+
+spring:
+  application:
+    name: springcomereme
+  datasource:
+    password: huynh
+    url: jdbc:mysql://localhost:3307/springcommerce
+    username: vy
+  jpa:
+    hibernate:
+      ddl-auto: update
+  #      Mail
+  mail:
+    host: smtp.gmail.com
+    password: cgcsisppijsezjti
+    username: vykhanghuynh@gmail.com
+    port: 587
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            trust: smtp.gmail.com
+          starttls:
+            enable: true
+            required: true
+
+  #file
+  servlet:
+    multipart:
+      enabled: true
+      file-size-threshold: 10MB
+      max-file-size: 20MB
+      max-request-size: 50MB

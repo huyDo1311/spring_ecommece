@@ -1,0 +1,26 @@
+version: "3.9"
+services:
+  my-sql:
+    container_name: my-sql-midterm
+    image: mysql 
+    environment:
+      MYSQL_USER: vy
+      MYSQL_PASSWORD: huynh
+      MYSQL_DATABASE: springcommerce
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - my-sql:/var/lib/mysql
+    networks:
+      - spring-boot-network
+  
+
+
+
+volumes:
+  my-sql:
+
+networks:
+  spring-boot-network:
+    driver: bridge
