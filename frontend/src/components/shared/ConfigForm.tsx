@@ -9,6 +9,7 @@ import { Button } from "../ui/button";
 import useSubmitData from "@/hooks/useSubmitData";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+
 type ConfigForm = {
   defaultValues?: ConfigFormType;
   className?: string;
@@ -18,6 +19,7 @@ type ConfigForm = {
   | { type: "create"; id?: never; defaultValues?: ConfigFormType }
   | { type: "update"; id: number; defaultValues: ConfigFormType }
 );
+
 const ConfigForm = ({
   defaultValues,
   type,

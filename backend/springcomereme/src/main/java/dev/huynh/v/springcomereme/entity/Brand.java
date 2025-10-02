@@ -27,7 +27,7 @@ public class Brand {
     private String name;
 
     @JsonIgnore
-    @OneToMany(fetch = FetchType.LAZY,cascade ={CascadeType.MERGE,
+    @OneToMany(fetch = FetchType.EAGER,cascade ={CascadeType.MERGE,
             CascadeType.PERSIST,CascadeType.REFRESH,CascadeType.DETACH},
             mappedBy = "brand"
     )

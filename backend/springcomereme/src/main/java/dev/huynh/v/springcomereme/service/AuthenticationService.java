@@ -27,21 +27,18 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.util.List;
 
 @RequiredArgsConstructor
 @Service
 public class AuthenticationService {
 
-
     private final UserRepository repository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private  final  AuthenticationManager  authenticationManager;
     private  final ShoppingCartRepository shoppingCartRepository;
-
-
-
 
     public AuthenticationResponse register(RegisterRequest request) {
 
@@ -79,9 +76,7 @@ public class AuthenticationService {
                 .build();
     }
 
-
     public AuthenticationResponse authenticate(AuthenticationRequest request, HttpServletResponse response) {
-
 
         authenticateUser(request.getEmail(), request.getPassword());
 
@@ -94,36 +89,26 @@ public class AuthenticationService {
 
         String name = user.getFirstName() +" " +user.getLastName();
 
-
-
-
         var jwtToken = jwtService.generateToken(user);
 
-        //        Handle refresh token
-
-         var refreshToken = jwtService.generateRefreshToken(user);
-
+        // Handle refresh token
+        var refreshToken = jwtService.generateRefreshToken(user);
 
         // send cookie
-
         final ResponseCookie responseCookie =  ResponseCookie
                 .from("jwt",refreshToken)
-                .secure(true)
                 .httpOnly(true)
-                .path("/auth")
-                .maxAge(60*60).sameSite("None")
+                .path("/")
+                .maxAge(Duration.ofDays(7))
+                .sameSite("Lax")
+                .secure(false)
                 .build();
 
-
         response.addHeader(HttpHeaders.SET_COOKIE,responseCookie.toString());
-
-
-
 
         user.setRefreshToken(refreshToken);
 
         repository.save(user);
-
 
         return buildAuthenticationResponse(user.getId(),role, jwtToken,photoUrl,name);
     }
@@ -222,7 +207,6 @@ public class AuthenticationService {
         return ResponseEntity.ok(AuthenticationResponse.builder().token(newAccessToken).build());
     }
 
-
     public ResponseEntity<?> logout(HttpServletRequest request, HttpServletResponse response) {
         Cookie[] cookies = request.getCookies();
         if (cookies == null) {
@@ -248,11 +232,11 @@ public class AuthenticationService {
         repository.save(user);
 
         final ResponseCookie responseCookie = ResponseCookie.from("jwt", "")
-                .secure(true)
                 .httpOnly(true)
                 .path("/auth")
                 .maxAge(0)
                 .sameSite("Lax")
+                .secure(false)
                 .build();
 
         response.addHeader(HttpHeaders.SET_COOKIE, responseCookie.toString());

@@ -60,6 +60,7 @@ public class AuthenticationController {
 
         return service.refreshToken(request);
     }
+
     @GetMapping("/logout")
     private  ResponseEntity<?> logout(HttpServletRequest request,HttpServletResponse response){
         return service.logout(request,response);

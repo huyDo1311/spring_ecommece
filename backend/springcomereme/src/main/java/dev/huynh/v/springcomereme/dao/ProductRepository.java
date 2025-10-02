@@ -15,6 +15,16 @@ public interface ProductRepository extends JpaRepository<Product,Long> , JpaSpec
     List<Product> findRandomProducts(@Param("id") Long id);
 
 
+//    List<Product> findByShowHomepageTrue();
+    @Query("""
+        SELECT DISTINCT p
+        FROM Product p
+        LEFT JOIN FETCH p.productItems pi
+        LEFT JOIN FETCH pi.productSize
+        LEFT JOIN FETCH p.productColor
+        LEFT JOIN FETCH p.brand
+        LEFT JOIN FETCH p.category
+        WHERE p.showHomepage = true
+        """)
     List<Product> findByShowHomepageTrue();
-
 }

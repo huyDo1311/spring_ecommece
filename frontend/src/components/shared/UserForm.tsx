@@ -21,23 +21,27 @@ const UserForm = ({
   onSubmit,
   isPending,
 }: UserFormProps) => {
+  
   const schema = !isRegister
     ? userSchema
     : userSchema
-        .extend({
-          password: z.string().min(5).max(100),
-          confirmPassword: z.string().min(5).max(100),
-        })
-        .refine((data) => data.password === data.confirmPassword, {
-          message: "Passwords do not match",
-          path: ["confirmPassword"],
-        });
+      .extend({
+        password: z.string().min(5).max(100),
+        confirmPassword: z.string().min(5).max(100),
+      })
+      .refine((data) => data.password === data.confirmPassword, {
+        message: "Passwords do not match",
+        path: ["confirmPassword"],
+      });
 
   type FormType = z.infer<typeof schema>;
+  
   const form = useForm<FormType>({
     resolver: zodResolver(schema),
     defaultValues,
   });
+
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4">

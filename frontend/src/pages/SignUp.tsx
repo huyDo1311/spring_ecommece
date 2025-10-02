@@ -12,6 +12,8 @@ import { useState } from "react";
 import UserForm from "@/components/shared/UserForm";
 import useSetTitle from "@/hooks/useSetTitle";
 import { useAuth } from "@/hooks/useAuth";
+
+
 const SignUp = () => {
   useSetTitle("Sign Up");
 

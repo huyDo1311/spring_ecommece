@@ -17,7 +17,8 @@ const TinyMce = ({ initialValue, title, name }: TinyMceProps) => {
     <>
       <p className="text-slate-600 text-lg m-0 p-0">{title}</p>
       <Editor
-        apiKey={import.meta.env.VITE_TINY_MCE_API_KEY!}
+        // apiKey={import.meta.env.VITE_TINY_MCE_API_KEY!}
+        apiKey={'t73qhinyjp1qwnqxxymunnm3z3twyjg9pin9zzh8n6bdo6so'}
         {...field}
         onEditorChange={onChange}
         init={{

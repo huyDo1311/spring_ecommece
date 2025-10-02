@@ -57,7 +57,7 @@ public class ProductItemService {
         var existing  = repository.findById(id).orElseThrow(
                 ()-> new EntityNotFoundException("Not Found")
         );
-
+        System.out.println("delete 1 item");
         repository.delete(existing);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body("Deleted");
 

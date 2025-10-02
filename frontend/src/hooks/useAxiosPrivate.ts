@@ -2,6 +2,7 @@ import axios, { axiosUpload } from "@/api/axios";
 import AuthContext from "@/context/AuthContext";
 import { useContext, useEffect } from "react";
 import useRefreshToken from "./useRefreshToken";
+
 const useAxiosPrivate = ({ type }: { type: string }) => {
   const { auth } = useContext(AuthContext);
   const refresh = useRefreshToken();

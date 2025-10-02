@@ -7,6 +7,7 @@ export const fetchData = async (customAxios: Axios, endpoint: string) => {
   const response = await customAxios.get(endpoint);
   return response.data;
 };
+
 const useFetchData = (
   endpoint: string,
   uniqueKey: string = "",

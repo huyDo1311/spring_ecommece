@@ -23,11 +23,13 @@ const Checkout = () => {
   );
   const [selectedAddress, setSelectedAddress] = useState(null);
 
-  const { products, total } = useContext(CheckoutContext);
+  const { products, total, deleteProducts } = useContext(CheckoutContext);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+
   function onSucess(data: any) {
     toast.success("Order placed successfully");
+    deleteProducts();
     queryClient.setQueryData(["fetchData", `/order/${data.id}`], data);
     navigate(`/order/${data.id}`);
   }

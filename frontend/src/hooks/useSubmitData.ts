@@ -10,6 +10,7 @@ const fetchData = async (
   body: Record<string | number, unknown> | FormData,
   type: AxiosType
 ): Promise<unknown> => {
+  
   const methods = {
     post: axiosPrivate.post,
     patch: axiosPrivate.patch,
@@ -37,13 +38,7 @@ const useSubmitData = (
 
   return useMutation({
     mutationKey: [endpoint],
-    mutationFn: async ({
-      data,
-      type,
-    }: {
-      data: Record<string | number, unknown> | FormData;
-      type: AxiosType;
-    }) => {
+    mutationFn: async ({data,type}: {data: Record<string | number, unknown> | FormData; type: AxiosType;}) => {
       return fetchData(axiosPrivate, endpoint, data, type);
     },
     onSuccess,

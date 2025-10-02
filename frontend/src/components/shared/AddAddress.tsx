@@ -14,6 +14,7 @@ import { AddressType } from "@/zod";
 
 const AddAddress = () => {
   const queryClient = useQueryClient();
+  
   const onSuccess = () => {
     toast.success("Address added successfully");
     queryClient.invalidateQueries({

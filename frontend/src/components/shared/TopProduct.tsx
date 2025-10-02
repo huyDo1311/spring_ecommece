@@ -10,6 +10,9 @@ const TopProduct = () => {
   if (isLoading) return <div>Loading...</div>;
   if (isError) return <div>Error</div>;
 
+
+  console.log(products);
+
   return (
     <section className="py-8 px-5 ">
       <h2 className="text-3xl uppercase font-inter bg-clip-text text-transparent bg-gradient-to-b from-blue-500 to-slate-400  mb-8 text-center">

@@ -20,7 +20,6 @@ public class ProductSizeService {
     public ResponseEntity<?> getAll() {
         List<ProductSize> productSizes = sizeRepository.findAll();
         List<ProductSizeDTO> sizeDTOS = productSizes.stream().map(ProductSizeDTO::toDTO).toList();
-
         return ResponseEntity.ok(sizeDTOS);
     }
 
@@ -28,22 +27,15 @@ public class ProductSizeService {
             if(sizeRepository.findByValue(size.getValue()).isPresent()){
                 throw  new DuplicateException("Size " + size.getValue() + " already exits");
             }
-
-
-
             sizeRepository.save(size);
-
             return  ResponseEntity.status(HttpStatus.CREATED).body("Created");
-
     }
 
     public ResponseEntity<?> deleteOne(Long id) {
         var existing  = sizeRepository.findById(id).orElseThrow(
                 ()-> new EntityNotFoundException("Not Found")
         );
-
         sizeRepository.delete(existing);
-
         return ResponseEntity.status(HttpStatus.ACCEPTED).body("Deleted");
     }
 }

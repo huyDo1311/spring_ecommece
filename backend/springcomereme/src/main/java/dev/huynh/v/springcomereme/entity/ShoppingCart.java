@@ -26,7 +26,7 @@ public class ShoppingCart {
     )
     public User user;
 
-    @OneToMany(cascade = CascadeType.ALL,mappedBy = "shoppingCart")
+    @OneToMany(cascade = CascadeType.ALL,mappedBy = "shoppingCart", fetch = FetchType.EAGER)
     private List<ShoppingCartItem> cartItems;
 
     @Column(name = "created_at")

@@ -29,7 +29,7 @@ public class Category {
     private  String image;
 
     @JsonIgnore
-    @OneToMany(cascade = CascadeType.ALL,mappedBy = "category",fetch = FetchType.LAZY)
+    @OneToMany(cascade = CascadeType.ALL,mappedBy = "category",fetch = FetchType.EAGER)
     List<Product> products ;
 
 

@@ -154,7 +154,7 @@ npm install
 docker compose up -d
 ```
 
-> This will install mysql run on localhost 3307
+> This will install mysql run on 1 3307
 
 6. Run the [`db.sql`](/db.sql) script provided in your db management tools (with `username : vy, password: huynh`)
 
@@ -172,3 +172,4 @@ npm run dev
 - API Postman Document Details : [Visit here](https://www.postman.com/crimson-rocket-902224/public/documentation/uy0a26f/spring-comerece-52200024)
 
 - [<img src="https://run.pstmn.io/button.svg" alt="Run In Postman" style="width: 128px; height: 32px;">](https://app.getpostman.com/run-collection/27592644-4d53b509-02ef-49cc-bd59-333dc4696533?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D27592644-4d53b509-02ef-49cc-bd59-333dc4696533%26entityType%3Dcollection%26workspaceId%3Db4621b81-249b-4945-8e25-4256a2dfc736)
+

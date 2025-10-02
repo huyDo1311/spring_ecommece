@@ -43,12 +43,12 @@
         private  Boolean isDefault;
 
         @ManyToOne(cascade = {CascadeType.DETACH,CascadeType.MERGE,CascadeType.PERSIST,CascadeType.REFRESH}
-                    , fetch = FetchType.LAZY
+                    , fetch = FetchType.EAGER
             )
         @JoinColumn(name = "user_id")
         private User user;
 
-        @OneToMany(fetch = FetchType.LAZY,
+        @OneToMany(fetch = FetchType.EAGER,
                 cascade = {CascadeType.DETACH,CascadeType.MERGE,
                 CascadeType.PERSIST,CascadeType.REFRESH},
                 mappedBy = "address"

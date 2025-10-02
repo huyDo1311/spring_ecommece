@@ -20,6 +20,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -203,12 +204,20 @@ public class ProductService {
 
     }
 
+//    public ResponseEntity<?> getShowHomepage() {
+//        List<Product> products = productRepository.findByShowHomepageTrue();
+//
+//        List<ProductDTO> productDTOS = products.stream().map(ProductDTO::toDTODisplayScreen).toList();
+//
+//        return  ResponseEntity.ok(productDTOS);
+//    }
+
     public ResponseEntity<?> getShowHomepage() {
         List<Product> products = productRepository.findByShowHomepageTrue();
-
-        List<ProductDTO> productDTOS = products.stream().map(ProductDTO::toDTODisplayScreen).toList();
-
-        return  ResponseEntity.ok(productDTOS);
+        List<ProductDTO> productDTOS = products.stream()
+                .map(ProductDTO::toDTODisplayScreen)
+                .toList();
+        return ResponseEntity.ok(productDTOS);
     }
 
     public ResponseEntity<?> delete(Long id) {

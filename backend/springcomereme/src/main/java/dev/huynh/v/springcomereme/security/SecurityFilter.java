@@ -45,43 +45,25 @@ public class SecurityFilter {
                 .requestMatchers("/product/all").hasRole("ADMIN")
                 .requestMatchers("/auth/admin/**").hasRole("ADMIN")
 
-
                 .requestMatchers("/auth/**").permitAll()
-
                 .requestMatchers(HttpMethod.GET,"/category/**").permitAll()
-
                 .requestMatchers(HttpMethod.GET,"/brand/**").permitAll()
-
-
                 .requestMatchers(HttpMethod.GET,"/product/**").permitAll()
-
                 .requestMatchers(HttpMethod.GET,"/color/**").permitAll()
-
                 .requestMatchers(HttpMethod.GET,"/file/**").permitAll()
-
                 .requestMatchers(HttpMethod.GET,"/size/**").permitAll()
 
                 // forgot password
-
                 .requestMatchers("/password/**").permitAll()
-
                 .requestMatchers("/product-item/**").permitAll()
-
                 .requestMatchers("/file/**").hasAnyRole("USER","ADMIN")
 
                 // admin
-
                 .requestMatchers(Arrays.toString(authorizedMethods),"/product/**").hasRole("ADMIN")
                 .requestMatchers(Arrays.toString(authorizedMethods),"/product-item/**").hasRole("ADMIN")
                 .requestMatchers(Arrays.toString(authorizedMethods),"/size/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT,"/order/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE,"/order/**").hasRole("ADMIN")
-
-
-
-
-
-
 
                 .anyRequest()
                 .authenticated()
@@ -96,5 +78,4 @@ public class SecurityFilter {
 
         return http.build();
     }
-
 }

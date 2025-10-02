@@ -36,14 +36,14 @@ public class Product {
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "product_image",joinColumns = @JoinColumn(name = "product_id"))
+    @Column(name = "images")
     private  List<String> images;
-
 
     @ManyToOne
     @JoinColumn(name = "category_id")
     private  Category category;
 
-    @OneToMany(cascade = CascadeType.ALL,mappedBy = "product")
+    @OneToMany(cascade = CascadeType.ALL,mappedBy = "product", fetch = FetchType.EAGER, orphanRemoval = true)
     private List<ProductItem> productItems;
 
     @ManyToOne
@@ -78,7 +78,5 @@ public class Product {
         this.createdAt = new Date(System.currentTimeMillis());
         this.showHomepage = false;
     }
-
-
 
 }

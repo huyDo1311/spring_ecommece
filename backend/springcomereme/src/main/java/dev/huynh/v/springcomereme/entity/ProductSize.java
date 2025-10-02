@@ -25,10 +25,10 @@ public class ProductSize {
     @Column(name = "value",unique = true)
     private String value;
 
-    @OneToMany(mappedBy = "productSize",cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "productSize",cascade = CascadeType.ALL,fetch = FetchType.EAGER)
     private List<ProductItem> productItems;
 
-    public  void addProductItem(ProductItem productItem){
+    public void addProductItem(ProductItem productItem){
         if(this.productItems == null){
             this.productItems =  new ArrayList<>();
         }

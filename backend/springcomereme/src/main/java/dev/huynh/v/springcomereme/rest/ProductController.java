@@ -90,10 +90,10 @@ public class ProductController {
     public  ResponseEntity<?> getAllProduct(){
         return  productService.getAll();
     }
-  @GetMapping("/show-on-homepage")
-  public  ResponseEntity<?> getShowHomepage(){
-        return  productService.getShowHomepage();
-  }
+    @GetMapping("/show-on-homepage")
+    public  ResponseEntity<?> getShowHomepage(){
+            return  productService.getShowHomepage();
+      }
 
 
     @GetMapping("/{id}/config")

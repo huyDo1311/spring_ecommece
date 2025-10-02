@@ -22,7 +22,6 @@ public class GlobalExceptionHandler {
                 .build();
 
         return  new ResponseEntity<>(response,HttpStatus.FORBIDDEN);
-
     }
 
     @ExceptionHandler(EmailNotFoundException.class)

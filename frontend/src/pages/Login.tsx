@@ -16,16 +16,21 @@ import { toast } from "sonner";
 import { normalAxios } from "@/api/axios";
 import { useAuth } from "@/hooks/useAuth";
 import useSetTitle from "@/hooks/useSetTitle";
+
+
 const Login = () => {
   useSetTitle("Login");
   const loginSchema = z.object({
     email: z.string().email(),
     password: z.string().min(5),
   });
+
   type LoginType = z.infer<typeof loginSchema>;
+
   const form = useForm<LoginType>({
     resolver: zodResolver(loginSchema),
   });
+  
   const navigate = useNavigate();
 
   const location = useLocation();

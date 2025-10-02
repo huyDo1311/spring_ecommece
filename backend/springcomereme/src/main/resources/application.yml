@@ -1,3 +1,6 @@
+server:
+  port: 8000
+
 aws:
   s3:
     accessKey: somekey
@@ -28,13 +31,14 @@ spring:
   application:
     name: springcomereme
   datasource:
-    password: huynh
-    url: jdbc:mysql://localhost:3307/springcommerce
-    username: vy
+    url: jdbc:mysql://localhost:3307/springcomereme
+    username: root
+    password: admin123
   jpa:
     hibernate:
       ddl-auto: update
-  #      Mail
+    open-in-view: false
+    #      Mail
   mail:
     host: smtp.gmail.com
     password: cgcsisppijsezjti
@@ -57,3 +61,4 @@ spring:
       file-size-threshold: 10MB
       max-file-size: 20MB
       max-request-size: 50MB
+

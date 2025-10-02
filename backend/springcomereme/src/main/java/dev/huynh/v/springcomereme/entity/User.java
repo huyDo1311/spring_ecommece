@@ -59,7 +59,7 @@ public class User  implements UserDetails {
 
 
     @OneToMany( cascade = CascadeType.ALL,
-                fetch = FetchType.LAZY,
+                fetch = FetchType.EAGER,
                 mappedBy = "user" )
     private List<Address> addresses;
 
@@ -77,7 +77,7 @@ public class User  implements UserDetails {
     private ShoppingCart shoppingCart;
 
     @OneToMany(cascade = CascadeType.ALL,
-            fetch = FetchType.LAZY,
+            fetch = FetchType.EAGER,
             mappedBy = "user")
     private List<Order> orders;
 
