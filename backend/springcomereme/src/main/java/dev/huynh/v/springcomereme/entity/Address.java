@@ -42,15 +42,14 @@
         @Column(name = "is_default")
         private  Boolean isDefault;
 
-        @ManyToOne(cascade = {CascadeType.DETACH,CascadeType.MERGE,CascadeType.PERSIST,CascadeType.REFRESH}
-                    , fetch = FetchType.EAGER
+        @ManyToOne(cascade = CascadeType.ALL
+                    , fetch = FetchType.LAZY
             )
         @JoinColumn(name = "user_id")
         private User user;
 
-        @OneToMany(fetch = FetchType.EAGER,
-                cascade = {CascadeType.DETACH,CascadeType.MERGE,
-                CascadeType.PERSIST,CascadeType.REFRESH},
+        @OneToMany(fetch = FetchType.LAZY,
+                cascade = CascadeType.ALL,
                 mappedBy = "address"
         )
         private List<Order> orders;

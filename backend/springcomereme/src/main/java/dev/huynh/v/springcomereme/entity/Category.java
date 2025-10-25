@@ -29,11 +29,8 @@ public class Category {
     private  String image;
 
     @JsonIgnore
-    @OneToMany(cascade = CascadeType.ALL,mappedBy = "category",fetch = FetchType.EAGER)
+    @OneToMany(cascade = CascadeType.ALL,mappedBy = "category",fetch = FetchType.LAZY)
     List<Product> products ;
-
-
-
 
     public void addProduct(Product product){
         if(this.products == null){

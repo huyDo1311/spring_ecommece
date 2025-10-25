@@ -38,8 +38,6 @@ public class User  implements UserDetails {
     @Column(name = "last_name")
     private  String lastName;
 
-
-
     @Column(name = "role")
     private  String role;
 
@@ -56,10 +54,8 @@ public class User  implements UserDetails {
     @Column(name = "dob")
     private String dob;
 
-
-
     @OneToMany( cascade = CascadeType.ALL,
-                fetch = FetchType.EAGER,
+                fetch = FetchType.LAZY,
                 mappedBy = "user" )
     private List<Address> addresses;
 
@@ -77,8 +73,8 @@ public class User  implements UserDetails {
     private ShoppingCart shoppingCart;
 
     @OneToMany(cascade = CascadeType.ALL,
-            fetch = FetchType.EAGER,
-            mappedBy = "user")
+            fetch = FetchType.LAZY,
+            mappedBy = "user", orphanRemoval = true)
     private List<Order> orders;
 
 

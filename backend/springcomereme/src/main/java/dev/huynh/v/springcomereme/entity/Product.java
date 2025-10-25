@@ -34,8 +34,8 @@ public class Product {
     @Column(name = "avatar")
     private  String avatar;
 
-    @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "product_image",joinColumns = @JoinColumn(name = "product_id"))
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(name = "product_image", joinColumns = @JoinColumn(name = "product_id"))
     @Column(name = "images")
     private  List<String> images;
 
@@ -43,7 +43,7 @@ public class Product {
     @JoinColumn(name = "category_id")
     private  Category category;
 
-    @OneToMany(cascade = CascadeType.ALL,mappedBy = "product", fetch = FetchType.EAGER, orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL,mappedBy = "product", fetch = FetchType.LAZY, orphanRemoval = true)
     private List<ProductItem> productItems;
 
     @ManyToOne

@@ -4,14 +4,12 @@ import dev.huynh.v.springcomereme.dao.*;
 import dev.huynh.v.springcomereme.dto.FilterCriteria;
 import dev.huynh.v.springcomereme.dto.ProductDTO;
 import dev.huynh.v.springcomereme.dto.ProductItemDTO;
-import dev.huynh.v.springcomereme.entity.Brand;
-import dev.huynh.v.springcomereme.entity.Category;
-import dev.huynh.v.springcomereme.entity.Product;
-import dev.huynh.v.springcomereme.entity.ProductColor;
+import dev.huynh.v.springcomereme.entity.*;
 import dev.huynh.v.springcomereme.enums.SortType;
 import dev.huynh.v.springcomereme.specification.ProductSpecification;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -25,15 +23,21 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class ProductService {
 
-    private  final ProductRepository productRepository;
-    private  final  CategoryRepository categoryRepository;
-    private  final   BrandRepository brandRepository;
-    private  final   ProductColorRepository colorRepository;
+    @Autowired
+    private ProductRepository productRepository;
+    @Autowired
+    private CategoryRepository categoryRepository;
+    @Autowired
+    private BrandRepository brandRepository;
+    @Autowired
+    private ProductColorRepository colorRepository;
 
-
+//    @Autowired
+//    private ShoppingCartItemRepository shoppingCartItemRepository;
+//    @Autowired
+//    private OrderDetai
 
     public ResponseEntity<?> create(ProductDTO productRequest) {
         Product product = new Product();
@@ -72,7 +76,6 @@ public class ProductService {
         return  ResponseEntity.ok(products);
     }
 
-
     public ResponseEntity<?> getById(Long id) {
         var existing = productRepository.findById(id).orElseThrow(
                 ()-> new EntityNotFoundException("Not Found")
@@ -94,7 +97,6 @@ public class ProductService {
 
         return  ResponseEntity.ok(productItemDTOS);
 
-
     }
 
     public ResponseEntity<?> update(Long id, ProductDTO productRequest) {
@@ -102,7 +104,6 @@ public class ProductService {
         var product = productRepository.findById(id).orElseThrow(
                 () -> new EntityNotFoundException("Product not found")
         );
-
 
         product.setName(productRequest.getName());
         product.setDescription(productRequest.getDescription());
@@ -148,12 +149,9 @@ public class ProductService {
         return  ResponseEntity.ok(productDTOS);
     }
 
-
     public ResponseEntity<?> filter(FilterCriteria criteria) {
 
-
         Pageable pageable = createPageable(criteria.getSort(), criteria.getPage(), criteria.getLimit());
-
 
         Specification<Product> spec = getProductSpecification(criteria);
 
@@ -161,7 +159,6 @@ public class ProductService {
 
         return ResponseEntity.ok(products.map(ProductDTO::toDTODisplayScreen));
     }
-
 
     public Specification<Product> getProductSpecification(FilterCriteria criteria) {
         return Specification
@@ -182,12 +179,8 @@ public class ProductService {
 
         int offSet = page*sizePerPage;
 
-
-
         return PageRequest.of(page, sizePerPage,sort);
     }
-
-
 
     public ResponseEntity<?> showHomePageChange(Long id, ProductDTO productDTO) {
         var product = productRepository.findById(id).orElseThrow(
@@ -203,14 +196,6 @@ public class ProductService {
 
 
     }
-
-//    public ResponseEntity<?> getShowHomepage() {
-//        List<Product> products = productRepository.findByShowHomepageTrue();
-//
-//        List<ProductDTO> productDTOS = products.stream().map(ProductDTO::toDTODisplayScreen).toList();
-//
-//        return  ResponseEntity.ok(productDTOS);
-//    }
 
     public ResponseEntity<?> getShowHomepage() {
         List<Product> products = productRepository.findByShowHomepageTrue();
@@ -228,6 +213,30 @@ public class ProductService {
         productRepository.delete(existing);
 
         return  ResponseEntity.status(HttpStatus.ACCEPTED).body("Deleted");
+
+//        Product product = productRepository.findById(id)
+//                .orElseThrow(() -> new EntityNotFoundException("Product not found"));
+
+//        // Lặp qua ProductItem
+//        for (ProductItem item : product.getProductItems()) {
+//            // Xoá OrderDetails liên quan
+//            for (OrderDetails detail : item.getOrderDetails()) {
+//                orderDetailsRepository.delete(detail);
+//            }
+//
+//            // Xoá ShoppingCartItem liên quan
+//            for (ShoppingCartItem cartItem : item.getShoppingCartItems()) {
+//                shoppingCartItemRepository.delete(cartItem);
+//            }
+//
+//            // Xoá ProductItem
+//            productItemRepository.delete(item);
+//        }
+//
+//        // Cuối cùng xoá Product
+//        productRepository.delete(product);
+//
+//        return ResponseEntity.ok("Deleted successfully");
     }
 
     public ResponseEntity<?> getBySearch(String name) {
@@ -236,9 +245,6 @@ public class ProductService {
         List<ProductDTO> products = productRepository.findAll(spec)
                 .stream().map(ProductDTO::toDTO).toList();
 
-
         return  ResponseEntity.ok(products);
-
-
     }
 }

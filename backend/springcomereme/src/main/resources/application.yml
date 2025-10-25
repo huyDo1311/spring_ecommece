@@ -21,10 +21,10 @@ logging:
   level:
     org:
       hibernate:
-        SQL: trace
+        SQL: info
         orm:
           jdbc:
-            bind: trace
+            bind: info
     root: warn
 
 spring:
@@ -37,8 +37,9 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    open-in-view: false
+    open-in-view: true
     #      Mail
+    show-sql: true
   mail:
     host: smtp.gmail.com
     password: cgcsisppijsezjti

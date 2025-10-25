@@ -9,19 +9,24 @@ import dev.huynh.v.springcomereme.exception.DuplicateException;
 import dev.huynh.v.springcomereme.request.ProductItemRequest;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Objects;
 
 @Service
-@RequiredArgsConstructor
 public class ProductItemService {
-    private  final ProductItemRepository repository;
-    private  final ProductRepository productRepository;
-    private  final ProductSizeRepository sizeRepository;
+
+    @Autowired
+    private ProductItemRepository repository;
+    @Autowired
+    private ProductRepository productRepository;
+    @Autowired
+    private ProductSizeRepository sizeRepository;
 
 
     public ResponseEntity<?> create(Long productId, ProductItemRequest productItemDTO) {
@@ -53,14 +58,15 @@ public class ProductItemService {
         return ResponseEntity.status(HttpStatus.CREATED).body("Created");
     }
 
+    @Transactional
     public ResponseEntity<?> deleteOne(Long id) {
         var existing  = repository.findById(id).orElseThrow(
                 ()-> new EntityNotFoundException("Not Found")
         );
         System.out.println("delete 1 item");
         repository.delete(existing);
+        repository.flush();
         return ResponseEntity.status(HttpStatus.ACCEPTED).body("Deleted");
-
     }
 
     public ResponseEntity<?> findOne(Long id) {

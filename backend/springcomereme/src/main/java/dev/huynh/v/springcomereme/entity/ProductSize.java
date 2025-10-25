@@ -25,7 +25,7 @@ public class ProductSize {
     @Column(name = "value",unique = true)
     private String value;
 
-    @OneToMany(mappedBy = "productSize",cascade = CascadeType.ALL,fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "productSize",cascade = CascadeType.ALL,fetch = FetchType.LAZY, orphanRemoval = true)
     private List<ProductItem> productItems;
 
     public void addProductItem(ProductItem productItem){

@@ -31,6 +31,7 @@ const CheckoutProvider = ({ children }: { children: React.ReactNode }) => {
   function updateProducts(newProducts: CartItem[]) {
     setProducts(newProducts);
     localStorage.setItem("check_out_products", JSON.stringify(newProducts));
+
   }
   function setTotalCost(newTotal: number) {
     setTotal(newTotal);

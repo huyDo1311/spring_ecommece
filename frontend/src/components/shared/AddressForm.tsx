@@ -40,16 +40,19 @@ const AddressForm = ({
 
   useEffect(() => {
     const fetchProvinces = async () => {
-      const response = await axios.get(
-        "https://online-gateway.ghn.vn/shiip/public-api/master-data/province",
-        {
-          headers: {
-            Token: import.meta.env.VITE_GATEWAY_API_KEY,
-          },
-        }
-      );
-      const data = await response.data;
-      setProvinceData(data.data);
+      // const response = await axios.get(
+      //   "https://online-gateway.ghn.vn/shiip/public-api/master-data/province",
+      //   {
+      //     headers: {
+      //       Token: import.meta.env.VITE_GATEWAY_API_KEY,
+      //     },
+      //   }
+      // );
+      // const data = await response.data;
+      // setProvinceData(data.data);
+      const response = await axios.get("https://provinces.open-api.vn/api/v1/p/");
+      console.log(response.data)
+      setProvinceData(response.data);
     };
     fetchProvinces();
   }, []);
@@ -57,16 +60,18 @@ const AddressForm = ({
   useEffect(() => {
     if (districtId) {
       const fetchDistricts = async () => {
-        const response = await axios.get(
-          `https://online-gateway.ghn.vn/shiip/public-api/master-data/district?province_id=${districtId}`,
-          {
-            headers: {
-              Token: import.meta.env.VITE_GATEWAY_API_KEY,
-            },
-          }
-        );
-        const data = await response.data;
-        setDistrictData(data.data);
+        // const response = await axios.get(
+        //   `https://online-gateway.ghn.vn/shiip/public-api/master-data/district?province_id=${districtId}`,
+        //   {
+        //     headers: {
+        //       Token: import.meta.env.VITE_GATEWAY_API_KEY,
+        //     },
+        //   }
+        // );
+        // const data = await response.data;
+        // setDistrictData(data.data);
+        const response = await axios.get("https://provinces.open-api.vn/api/v1/d/");
+        setDistrictData(response.data);
       };
       fetchDistricts();
     }
@@ -143,12 +148,20 @@ const AddressForm = ({
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent className="max-h-[315px]">
-                  {provinceData.map((province) => (
+                  {/* {provinceData.map((province) => (
                     <SelectItem
                       key={province.ProvinceID}
                       value={`${province.ProvinceID}-${province.ProvinceName}`}
                     >
                       {province.ProvinceName}
+                    </SelectItem>
+                  ))} */}
+                  {provinceData.map((province) => (
+                    <SelectItem
+                      key={province.code}
+                      value={`${province.code}-${province.name}`}
+                    >
+                      {province.name}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -179,12 +192,20 @@ const AddressForm = ({
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {districtData.map((district) => (
+                  {/* {districtData.map((district) => (
                     <SelectItem
                       key={district.DistrictID}
                       value={`${district.DistrictID}-${district.DistrictName}`}
                     >
                       {district.DistrictName}
+                    </SelectItem>
+                  ))} */}
+                  {districtData.map((district) => (
+                    <SelectItem
+                      key={district.code}
+                      value={`${district.code}-${district.name}`}
+                    >
+                      {district.name}
                     </SelectItem>
                   ))}
                 </SelectContent>

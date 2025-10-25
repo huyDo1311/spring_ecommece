@@ -2,13 +2,14 @@ import React from "react";
 import Lightbox from "yet-another-react-lightbox";
 import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
 import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
-
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "react-photo-album/rows.css";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
+
 type ProductPhotosAlbumProps = {
   images: string[];
 };
+
 const ProductPhotosAlbum = ({ images }: ProductPhotosAlbumProps) => {
   const [index, setIndex] = React.useState(-1);
 

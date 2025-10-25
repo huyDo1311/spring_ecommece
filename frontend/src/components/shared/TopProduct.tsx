@@ -11,7 +11,7 @@ const TopProduct = () => {
   if (isError) return <div>Error</div>;
 
 
-  console.log(products);
+  // console.log(products);
 
   return (
     <section className="py-8 px-5 ">

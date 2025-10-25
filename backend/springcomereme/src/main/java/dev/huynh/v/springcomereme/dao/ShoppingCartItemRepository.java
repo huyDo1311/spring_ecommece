@@ -1,5 +1,6 @@
 package dev.huynh.v.springcomereme.dao;
 
+import dev.huynh.v.springcomereme.entity.ProductItem;
 import dev.huynh.v.springcomereme.entity.ShoppingCartItem;
 import org.springframework.data.jpa.repository.JpaRepository;
 

@@ -58,7 +58,7 @@ const UserCart = () => {
     return <p>An error occurred</p>;
   }
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     if (selectedItems.length === 0) {
       toast.info("Please select items to checkout");
       return;
@@ -66,6 +66,9 @@ const UserCart = () => {
     updateProducts(selectedItems);
     setTotalCost(total);
     navigate("/checkout");
+    //luu gia tri id cuas shopping_cart_item vao local
+    // sau khi checkout gui id nay len be de be xoa
+
   };
 
   if (carts.length === 0) {

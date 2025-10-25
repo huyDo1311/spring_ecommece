@@ -21,12 +21,10 @@ public class ShoppingCart {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private  Long id;
 
-    @OneToOne(cascade = {CascadeType.MERGE,CascadeType.DETACH,CascadeType.PERSIST,CascadeType.REFRESH}
-        , mappedBy = "shoppingCart"
-    )
+    @OneToOne(cascade = CascadeType.ALL, mappedBy = "shoppingCart", orphanRemoval = true)
     public User user;
 
-    @OneToMany(cascade = CascadeType.ALL,mappedBy = "shoppingCart", fetch = FetchType.EAGER)
+    @OneToMany(cascade = CascadeType.ALL,mappedBy = "shoppingCart", fetch = FetchType.LAZY, orphanRemoval = true)
     private List<ShoppingCartItem> cartItems;
 
     @Column(name = "created_at")

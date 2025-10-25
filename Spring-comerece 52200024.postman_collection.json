@@ -1,0 +1,1859 @@
+{
+	"info": {
+		"_postman_id": "b3695735-09f6-4eb7-9e63-8e7c2c493c14",
+		"name": "Spring-comerece 52200024",
+		"description": "# **Midterm Spring Boot**\n\nShoe Store, Use _**JWT Token**_ for Authentication and Authorization\n\nYou need to Login, then received the **token** from response, and _use it in authorized endpoint_",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26921992",
+		"_collection_link": "https://cloudy-equinox-808181.postman.co/workspace/shoes-shop~8e45106e-296d-435b-acb9-951aa88d165f/collection/26921992-b3695735-09f6-4eb7-9e63-8e7c2c493c14?action=share&source=collection_link&creator=26921992"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "forgot password",
+					"item": [
+						{
+							"name": "forgot",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\":\"vykhanghuynh@gmail.com\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/password/forgot",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"password",
+										"forgot"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "validate OTP",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"token\":\"745aea3b-29ca-43bc-b9f1-2d66c6b2a244\",\r\n    \"otp\":\"873886\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/password/validate",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"password",
+										"validate"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "reset",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"token\":\"55abf555-4751-4946-8916-17aa12ffb762\",\r\n    \"password\": \"12345\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/password/reset",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"password",
+										"reset"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstName\": \"Khanh\",\r\n    \"lastName\": \"Minh\",\r\n    \"email\": \"vykhanghuynh9@gmail.com\",\r\n    \"gender\": \"Male\",\r\n    \"dob\": \"2006-01-22T17:00:00.000Z\",\r\n    \"password\": \"123456\",\r\n    \"confirmPassword\": \"123456\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Lấy token từ response JSON",
+									"const jsonData = pm.response.json();",
+									"",
+									"// Lưu vào Collection Variable",
+									"pm.collectionVariables.set(\"jwt\", jsonData.token);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"vykhanghuynh@gmail.com\",\r\n    \"password\":\"12345\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "information",
+					"request": {
+						"auth": {
+							"type": "bearer"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/user/auth",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"user",
+								"auth"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Users (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/auth/admin/all-user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"admin",
+								"all-user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/auth/admin/user/17",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"admin",
+								"user",
+								"17"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "change avatar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"photoUrl\":\"https://springcomecre.s3.ap-southeast-2.amazonaws.com/1730469389415-316296692_3604346256453511_136182826198899024_n.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/update-logo",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"update-logo"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "change password",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"currentPassword\":\"123456\",\r\n    \"newPassword\":\"12345\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/change-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"change-password"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "**For login, register,...**"
+		},
+		{
+			"name": "address",
+			"item": [
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fullName\": \"John Doe\",\r\n    \"phoneNumber\": \"123-456-7890\",\r\n    \"city\": \"New York\",\r\n    \"province\": \"NY\",\r\n    \"ward\": \"Ward 1\",\r\n    \"specify\": \"Apartment 101\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/address",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"address"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get auth",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/address/auth",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"address",
+								"auth"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/address/29",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"address",
+								"29"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update address",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fullName\": \"Huynh Truc Quynh\",\r\n    \"phoneNumber\": \"145646\",\r\n    \"district\": \"1560-Thành phố Trà Vinh\",\r\n    \"province\": \"214-Trà Vinh\",\r\n    \"ward\": \"Phường 1\",\r\n    \"specify\": \"V123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/address/10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"address",
+								"10"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get one",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/address/18",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"address",
+								"18"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "set default",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\":10\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/address/set-default",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"address",
+								"set-default"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "category",
+			"item": [
+				{
+					"name": "Get all",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/category/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"category",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Giày chạy bộ\",\r\n    \"image\":\"https://springcomecre.s3.ap-southeast-2.amazonaws.com/1731309236374-air-jordan-4-military-black-3.webp\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/category",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"GIày Sneaker\",\r\n    \"image\":\"https://springcomecre.s3.ap-southeast-2.amazonaws.com/1731309236374-air-jordan-4-military-black-3.webp\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/category/2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"category",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get details one",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/category/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"category",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/category/19",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"category",
+								"19"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "brand",
+			"item": [
+				{
+					"name": "Get all",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/brand/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"brand",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Adidas1\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/brand",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"brand"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Nike Jordan\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/brand/5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"brand",
+								"5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get details one",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/brand/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"brand",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/brand/6",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"brand",
+								"6"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "product",
+			"item": [
+				{
+					"name": "get Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://favourable-merralee-kvtcompany-60ae5da4.koyeb.app/product/19",
+							"protocol": "https",
+							"host": [
+								"favourable-merralee-kvtcompany-60ae5da4",
+								"koyeb",
+								"app"
+							],
+							"path": [
+								"product",
+								"19"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Nike Air Jordan 22\",\r\n    \"description\": \"<p>{{vault:json-web-token}}</p>\",\r\n    \"avatar\": \"https://springcomecre.s3.ap-southeast-2.amazonaws.com/1731315367611-1005_04-550x360w_2cda940f0e304a289ef89534859d17a8.jpg\",\r\n    \"images\": [\r\n        \"https://springcomecre.s3.ap-southeast-2.amazonaws.com/1731315369875-adidas-ultraboost-light-black-yellow-hq6346.jpg\",\r\n        \"https://springcomecre.s3.ap-southeast-2.amazonaws.com/1731315371096-adidas-yeezy-350-cream-white-replica-800x650.jpg\"\r\n    ],\r\n    \"categoryId\": \"2\",\r\n    \"brandId\": \"3\",\r\n    \"price\": 454,\r\n    \"productColorId\": \"5\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/product",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"product"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/product/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"product",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/product/38",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"product",
+								"38"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Filter",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/product/filter?brand=3&minPrice=150&category=all&size=40&size=39&size=38",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"product",
+								"filter"
+							],
+							"query": [
+								{
+									"key": "brand",
+									"value": "3"
+								},
+								{
+									"key": "color",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "minPrice",
+									"value": "150"
+								},
+								{
+									"key": "size",
+									"value": "13",
+									"disabled": true
+								},
+								{
+									"key": "size",
+									"value": "11",
+									"disabled": true
+								},
+								{
+									"key": "size",
+									"value": "37",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "color",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "keyword",
+									"value": "Nike",
+									"disabled": true
+								},
+								{
+									"key": "category",
+									"value": "all"
+								},
+								{
+									"key": "color",
+									"value": "3",
+									"disabled": true
+								},
+								{
+									"key": "size",
+									"value": "40"
+								},
+								{
+									"key": "size",
+									"value": "39"
+								},
+								{
+									"key": "size",
+									"value": "38"
+								}
+							]
+						},
+						"description": "You can choose many params as you want. Dont need to include it all"
+					},
+					"response": []
+				},
+				{
+					"name": "find show on home page",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/product/show-on-homepage",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"product",
+								"show-on-homepage"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": " {\r\n       \r\n        \"name\": \"Biti's Hunter X HSM008000\",\r\n        \"description\": \"<div>\\n<div>&lt;RenderFormUpload</div>\\n<div>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; name=\\\"avatar\\\"</div>\\n<div>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; control={form.control}</div>\\n<div>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; title=\\\"Display Avatar\\\"</div>\\n<div>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; type=\\\"input\\\"</div>\\n<div>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; isMultible={false}</div>\\n<div>&nbsp; &nbsp; &nbsp; &nbsp; /&gt;</div>\\n</div>\",\r\n        \"avatar\": \"https://springcomecre.s3.ap-southeast-2.amazonaws.com/1729098186165-avatar.webp\",\r\n        \"images\": [\r\n            \"https://springcomecre.s3.ap-southeast-2.amazonaws.com/1731316933106-hsm008000kem__4__4f54623951b44b319680be49d4295da0_large.webp\",\r\n            \"https://springcomecre.s3.ap-southeast-2.amazonaws.com/1731316934565-hsm008000kem__5__f47b9bd21e534b78ae2f072b2b42d3b5_large.webp\",\r\n            \"https://springcomecre.s3.ap-southeast-2.amazonaws.com/1731316935166-hsm008000kem__9__a19f7587600541d0b1a7df89a405c55f_large.jpg\"\r\n        ],\r\n        \"categoryId\": 2,\r\n        \"brandId\": 2,\r\n        \"price\": 263362.0,\r\n        \"productColorId\": 7,\r\n        \"category\": {\r\n            \"id\": 2,\r\n            \"name\": \"GIày Sneaker\",\r\n            \"image\": \"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSksHqFxvrdUXxFGKiLay2iOUpfwRm_DH5oNw&s\"\r\n        },\r\n        \"brand\": {\r\n            \"id\": 2,\r\n            \"name\": \"Bitis\"\r\n        }\r\n\r\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/product/77",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"product",
+								"77"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "toggle show on homepage",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"showHomepage\":true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/product/show/19",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"product",
+								"show",
+								"19"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "productItem",
+			"item": [
+				{
+					"name": "get Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/product-item/19",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"product-item",
+								"19"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"quantity\": 20,\r\n    \"productSizeId\": \"10\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/product-item/65",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"product-item",
+								"65"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create one (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"quantity\": 13,\r\n    \"productSizeId\": \"15\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/product-item/36",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"product-item",
+								"36"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete item (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/product-item/87",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"product-item",
+								"87"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "get auth",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/cart/auth",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cart",
+								"auth"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete cart",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/cart/69",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cart",
+								"69"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"productItemId\":\"36\",\r\n    \"quantity\":\"1\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/cart",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cart"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "change quantity",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"productItemId\": 42,\r\n    \"quantity\": 2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/cart/quantity/69",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cart",
+								"quantity",
+								"69"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Files",
+			"item": [
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Users/ADMIN/Pictures/466517184_1074647941119246_5518016783115612218_n.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/file",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"file"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create multi files",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"type": "file",
+									"src": [
+										"/C:/Users/ADMIN/Pictures/464032553_1057479336169440_2753076589450620018_n.jpg",
+										"/C:/Users/ADMIN/Pictures/464241394_1058717889378918_678148567426740151_n.jpg"
+									]
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/file/multiple",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"file",
+								"multiple"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "UserOrder",
+			"item": [
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"total\": 5324,\r\n    \"shippingFee\": 5,\r\n    \"addressId\": 10,\r\n    \"orderDetails\": [\r\n        {\r\n            \"productItemId\": 48,\r\n            \"quantity\": 2\r\n        },{\r\n             \"productItemId\": 49,\r\n            \"quantity\": 1\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/order",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"order"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get Auth",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/order/auth",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"order",
+								"auth"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/order/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"order",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get details",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/order/27",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"order",
+								"27"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "change status (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\":\"Delivered\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/order/27",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"order",
+								"27"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete one (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/order/27",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"order",
+								"27"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "size",
+			"item": [
+				{
+					"name": "get all",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/size/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"size",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create one (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"value\": \"40/3\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/size",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"size"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete one (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/size/19",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"size",
+								"19"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "product colors",
+			"item": [
+				{
+					"name": "get all",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/color/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"color",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create color (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"value\":\"Gold\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/color",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"color"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete product color",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/color/11",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"color",
+								"11"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "id",
+			"value": "1",
+			"disabled": true
+		},
+		{
+			"key": "base_url",
+			"value": "localhost:8000"
+		},
+		{
+			"key": "jwt",
+			"value": "jwt"
+		}
+	]
+}

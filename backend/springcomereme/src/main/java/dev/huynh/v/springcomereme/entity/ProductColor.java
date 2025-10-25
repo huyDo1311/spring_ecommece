@@ -28,8 +28,7 @@ public class ProductColor {
     private String value;
 
     @JsonIgnore
-    @OneToMany(cascade = {CascadeType.MERGE, CascadeType.DETACH, CascadeType.REFRESH, CascadeType.PERSIST}
-            , fetch = FetchType.EAGER,mappedBy = "productColor")
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY,mappedBy = "productColor", orphanRemoval = true)
     private List<Product> products;
 
     public   void addProduct(Product product){

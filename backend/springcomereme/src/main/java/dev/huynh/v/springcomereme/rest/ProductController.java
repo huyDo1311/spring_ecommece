@@ -53,17 +53,11 @@ public class ProductController {
         return productService.filter(filterCriteria);
     }
 
-
-
-
-
     @GetMapping("/search")
     public  ResponseEntity<?> getSearch(@RequestParam(value = "name") String name  ){
 
         return  productService.getBySearch(name);
     }
-
-
 
     @PutMapping("/{id}")
     public  ResponseEntity<?> updateProduct(@PathVariable("id") Long id,@RequestBody ProductDTO productDTO){
@@ -84,7 +78,6 @@ public class ProductController {
     public  ResponseEntity<?> createProduct(@RequestBody ProductDTO productDTO){
         return  productService.create(productDTO);
     }
-
 
     @GetMapping("/all")
     public  ResponseEntity<?> getAllProduct(){

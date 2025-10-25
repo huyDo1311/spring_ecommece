@@ -13,6 +13,8 @@ import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
+
+
 const Checkout = () => {
   useSetTitle("Checkout");
 
@@ -29,6 +31,9 @@ const Checkout = () => {
 
   function onSucess(data: any) {
     toast.success("Order placed successfully");
+    //loop qua product.id xoa
+
+
     deleteProducts();
     queryClient.setQueryData(["fetchData", `/order/${data.id}`], data);
     navigate(`/order/${data.id}`);
@@ -37,6 +42,7 @@ const Checkout = () => {
   const { mutate, isPending } = useSubmitData("/order", onSucess, () => {
     toast.error("An error occurred");
   });
+
 
   useEffect(() => {
     if (isSuccess && data.length) {
@@ -107,6 +113,7 @@ const Checkout = () => {
         productItemId: product.productItem.id,
         quantity: product.quantity,
       })),
+
     };
 
     return mutate({ data, type: "post" });
